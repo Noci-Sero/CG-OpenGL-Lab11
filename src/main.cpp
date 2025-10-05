@@ -196,6 +196,9 @@ int main() {
     glm::mat4 projection = glm::perspective(45.0f, (GLfloat)mainWindow.getBufferWidth() / (GLfloat)mainWindow.getBufferHeight(), 0.1f, 100.0f);
     // glm::mat4 projection = glm::ortho(-4.0f, 4.0f, -3.0f, 3.0f, 0.1f, 100.0f);
 
+    glm::vec3 lightColour = glm::vec3(0.0f, 1.0f, 1.0f);
+    GLfloat ambientStrength = 0.3f;
+
     // Loop until window closed
     while (!mainWindow.getShouldClose()) {
         /* Elapsed time */
@@ -252,6 +255,8 @@ int main() {
             glUniformMatrix4fv(uniformModel, 1, GL_FALSE, glm::value_ptr(model));
             glUniformMatrix4fv(uniformView, 1, GL_FALSE, glm::value_ptr(view));
             glUniformMatrix4fv(uniformProjection, 1, GL_FALSE, glm::value_ptr(projection));
+            glUniform1f(shaderList[0].GetUniformLocation("ambientStrength"), ambientStrength);
+            glUniform3fv(shaderList[0].GetUniformLocation("lightColour"), 1, glm::value_ptr(lightColour));
 
             GLint uniformTexture1 = shaderList[0].GetUniformLocation("texture1");
             glUniform1i(uniformTexture1, 0);
